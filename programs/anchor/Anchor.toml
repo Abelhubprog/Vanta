@@ -1,0 +1,26 @@
+[features]
+seeds = true
+
+[workspace]
+members = [
+  "programs/betting",
+  "programs/staking",
+  "programs/payouts",
+  "programs/vantapicks"
+]
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[programs.localnet]
+betting = "Bet1nG1111111111111111111111111111111111111"
+staking = "StaK11111111111111111111111111111111111111"
+payouts = "PayO11111111111111111111111111111111111111"
+vantapicks = "VanT11111111111111111111111111111111111111"
+
+[test]
+startup_wait = 10000

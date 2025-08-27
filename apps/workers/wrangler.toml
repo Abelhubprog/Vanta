@@ -1,0 +1,54 @@
+name = "betvanta-workers"
+main = "src/index.ts"
+compatibility_date = "2024-07-01"
+
+[vars]
+DYNAMIC_JWKS_URL = "https://app.dynamic.xyz/api/v0/sdk/06101f4c-6356-490c-8aa3-36e97abead6d/.well-known/jwks"
+SOLANA_RPC = "https://api.devnet.solana.com"
+USDC_MINT = "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr"
+FEE_BPS = 250
+PROGRAM_IDS_JSON = "{}"
+ALLOW_TEST_JWT = true
+SENTRY_DSN = ""
+ENV = "dev"
+EXECUTOR_STAKING_PROGRAM_ID = "StaK11111111111111111111111111111111111111"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "betvanta"
+database_id = "local-betvanta"
+
+[[r2_buckets]]
+binding = "FRAMES"
+bucket_name = "betvanta-frames"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "local-kv"
+
+[[durable_objects.bindings]]
+name = "BetRoom"
+class_name = "BetRoom"
+
+[[durable_objects.bindings]]
+name = "ExecutorQueue"
+class_name = "ExecutorQueue"
+[vars]
+SOLANA_RPC = "<https endpoint>"
+BETTING_PROGRAM_ID = "<program id>"
+USDC_MINT = "<usdc mint>"
+DYNAMIC_JWKS_URL = "<https://.../jwks.json>"
+ADMIN_PUBKEY = "<optional admin pubkey base58>"
+PLATFORM_TREASURY_USDC = "<ATA pubkey>"
+TIPSTER_TREASURY_USDC = "<ATA pubkey>"
+EXECUTOR_TREASURY_USDC = "<ATA pubkey>"
+TIPSTERS_PROGRAM_ID = "<program id>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "betvanta"
+database_id = "<uuid>"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "betvanta-frames"

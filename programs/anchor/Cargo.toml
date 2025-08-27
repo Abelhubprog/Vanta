@@ -1,0 +1,8 @@
+[workspace]
+members = [
+  "programs/betting",
+  "programs/staking",
+  "programs/payouts",
+  "programs/vantapicks"
+]
+resolver = "2"

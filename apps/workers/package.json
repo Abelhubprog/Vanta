@@ -1,0 +1,28 @@
+{
+  "name": "@apps/workers",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "db:apply": "wrangler d1 execute betvanta --file=../../db/schema.sql --local",
+    "db:seed": "wrangler d1 execute betvanta --file=../../db/seeds/seed.sql --local"
+  },
+  "dependencies": {
+    "hono": "^4.4.11",
+    "zod": "^3.23.8",
+    "jose": "^5.9.3",
+    "@solana/web3.js": "^1.95.7",
+    "@sentry/cloudflare": "^8.23.0",
+    "@solana/spl-token": "^0.4.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "wrangler": "^3.62.0",
+    "vitest": "^1.6.0",
+    "miniflare": "^3.20240512.0",
+    "@cloudflare/workers-types": "^4.20240701.0"
+  }
+}
